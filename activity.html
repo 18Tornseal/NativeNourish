@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Activity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+    <link rel="stylesheet" href="Styles/apps.css"></head>
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="page-content">
+      <header class="page-header">
+        <h1>Activity</h1>
+      </header>
+
+      <!-- Step Counter Ring -->
+      <section class="step-ring-section" aria-label="Daily step goal">
+        <div class="step-ring-wrapper">
+          <svg class="step-ring" viewBox="0 0 220 220">
+            <!-- Background Ring -->
+            <circle
+              cx="110"
+              cy="110"
+              r="86"
+              fill="none"
+              stroke="#E5DEC9"
+              stroke-width="14"
+            />
+            <!-- 6,420 / 10,000 = 64.2%; circumference = 2 * pi * 86 = 540.35 -->
+            <circle
+              cx="110"
+              cy="110"
+              r="86"
+              fill="none"
+              stroke="#38A84F"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-dasharray="540.35"
+              stroke-dashoffset="193.4"
+              transform="rotate(-90 110 110)"
+            />
+          </svg>
+
+          <div class="step-ring-text">
+            <strong class="step-count">6,420</strong>
+            <span class="step-goal">of 10,000 steps</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Activity Stat Cards -->
+      <section class="activity-stats-grid" aria-label="Activity breakdown">
+        <div class="stat-box">
+          <strong class="stat-box-val">4.8 km</strong>
+          <span class="stat-box-label">Distance</span>
+        </div>
+
+        <div class="stat-box">
+          <strong class="stat-box-val">320</strong>
+          <span class="stat-box-label">kcal burned</span>
+        </div>
+
+        <div class="stat-box">
+          <strong class="stat-box-val">54</strong>
+          <span class="stat-box-label">Active min</span>
+        </div>
+      </section>
+
+      <!-- Sensor Status Caption -->
+      <p class="sensor-caption">
+        Steps from phone sensor · <a href="#">Refresh</a> · <a href="#">Permissions</a>
+      </p>
+
+      <!-- Primary Workout CTA & Secondary Links -->
+      <section class="activity-actions">
+        <button type="button" class="btn-primary-pill">Log workout</button>
+
+        <div class="secondary-links">
+          <a href="#" class="green-text-link">View workout history</a>
+          <a href="#" class="green-text-link">Fasting timer</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="foodlog.html" class="nav-item">
+        <i class="fa-solid fa-list-ul"></i>
+        <span>Food Log</span>
+      </a>
+
+      <a href="activity.html" class="nav-item active">
+        <i class="fa-solid fa-wave-square"></i>
+        <span>Activity</span>
+      </a>
+
+      <a href="trends.html" class="nav-item">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Trends</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

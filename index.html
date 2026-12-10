@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="Styles/index.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <main class="mobile-screen">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <a href="#" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M7 4h5v5H7a2.5 2.5 0 0 1 0-5z" />
+          <path d="M12 4h3a2.5 2.5 0 0 1 0 5h-3V4z" />
+          <path d="M7 9h5v5H7a2.5 2.5 0 0 1 0-5z" />
+          <path d="M12 9h3a2.5 2.5 0 0 1 0 5h-3V9z" />
+          <path d="M7 14h5v3a2.5 2.5 0 0 1-5 0v-3z" />
+        </svg>
+        <span>Native Nourish</span>
+      </a>
+
+      <div class="auth-actions">
+        <button type="button" class="btn-header btn-login">Log in</button>
+        <button type="button" class="btn-header btn-signup">Sign up for free</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="onboarding-body">
+      <div class="skip-row">
+        <button type="button" class="skip-link" id="skipBtn">Skip</button>
+      </div>
+
+      <!-- Illustration Card (JS injects the SVG here) -->
+      <div class="illustration-card" id="illustrationContainer"></div>
+
+      <!-- Copy -->
+      <div class="copy-block">
+        <h1 id="slideTitle">Food you actually eat</h1>
+        <p id="slideDesc">
+          Jollof, egusi, moi moi and more. Native Nourish knows African meals and the portions you
+          really use.
+        </p>
+      </div>
+
+      <!-- Pagination Indicator -->
+      <div class="pagination" aria-label="Onboarding progress">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+      </div>
+
+      <!-- Bottom Button -->
+      <div class="cta-wrapper">
+        <button type="button" class="btn-next" id="nextBtn">Next</button>
+      </div>
+    </section>
+  </main>
+
+</body>
+<script src="Scripts/index.js"></script>
+</html>

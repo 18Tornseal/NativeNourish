@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+
+  <link rel="stylesheet" href="Styles/dashboard.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <!-- Scrollable Dashboard Body -->
+    <div class="dashboard-content">
+      <!-- Greeting Header -->
+      <header class="greeting-header">
+        <div class="greeting-text">
+          <p class="date-label">Saturday, 21 Nov</p>
+          <h1>Good morning, Benjamin</h1>
+        </div>
+        <a href="profile.html" class="avatar-circle-link">
+          <div class="avatar-circle" aria-label="User profile">Be</div>
+        </a>
+      </header>
+
+      <!-- Calorie & Macros Summary Card -->
+      <section class="summary-card" aria-label="Calorie and macronutrient summary">
+        <div class="calorie-overview">
+          <!-- Calorie Progress Ring -->
+          <div class="calorie-ring-wrapper">
+            <svg class="calorie-ring" viewBox="0 0 130 130">
+              <circle
+                class="ring-track"
+                cx="65"
+                cy="65"
+                r="52"
+                fill="none"
+                stroke="#EAE2CF"
+                stroke-width="11"
+              />
+              <!-- 1240 / 2000 = 62% progress; circumference = 2 * pi * 52 = 326.7 -->
+              <circle
+                class="ring-progress"
+                cx="65"
+                cy="65"
+                r="52"
+                fill="none"
+                stroke="#F48024"
+                stroke-width="11"
+                stroke-linecap="round"
+                stroke-dasharray="326.7"
+                stroke-dashoffset="124.1"
+                transform="rotate(-90 65 65)"
+              />
+            </svg>
+            <div class="calorie-ring-text">
+              <span class="kcal-value">1,240</span>
+              <span class="kcal-sub">kcal eaten</span>
+            </div>
+          </div>
+
+          <!-- Daily Target & Burned -->
+          <div class="calorie-stats">
+            <div class="stat-group">
+              <span class="stat-label">Daily target</span>
+              <strong class="stat-value">2,000 kcal</strong>
+            </div>
+            <div class="stat-group">
+              <span class="stat-label">Burned</span>
+              <strong class="stat-value">320 kcal</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Macro Progress Bars -->
+        <div class="macros-list">
+          <div class="macro-item">
+            <div class="macro-header">
+              <span class="macro-name">Protein</span>
+              <span class="macro-amount">48 / 90 g</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-dark-green" style="width: 53.3%"></div>
+            </div>
+          </div>
+
+          <div class="macro-item">
+            <div class="macro-header">
+              <span class="macro-name">Carbs</span>
+              <span class="macro-amount">150 / 250 g</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-orange" style="width: 60%"></div>
+            </div>
+          </div>
+
+          <div class="macro-item">
+            <div class="macro-header">
+              <span class="macro-name">Fat</span>
+              <span class="macro-amount">30 / 65 g</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-bright-green" style="width: 46.1%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions Grid -->
+      <section class="quick-actions" aria-label="Quick actions">
+        <button type="button" class="action-btn">
+          <span class="action-icon-box icon-orange">
+            <i class="fa-solid fa-camera"></i>
+          </span>
+          <span class="action-label">Scan food</span>
+        </button>
+
+        <button type="button" class="action-btn">
+          <span class="action-icon-box icon-mint">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+          <span class="action-label">Search</span>
+        </button>
+
+        <button type="button" class="action-btn">
+          <span class="action-icon-box icon-mint">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <span class="action-label">Recipes</span>
+        </button>
+
+        <button type="button" class="action-btn">
+          <span class="action-icon-box icon-mint">
+            <i class="fa-solid fa-plus"></i>
+          </span>
+          <span class="action-label">Add</span>
+        </button>
+      </section>
+
+      <!-- Steps & Water Mini Cards -->
+      <section class="metrics-row" aria-label="Activity and hydration">
+        <div class="metric-card">
+          <span class="metric-title">Steps</span>
+          <strong class="metric-value">6,420</strong>
+          <div class="progress-track">
+            <div class="progress-fill fill-bright-green" style="width: 64.2%"></div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-title">Water</span>
+          <strong class="metric-value">1.2 / 2 L</strong>
+          <div class="progress-track">
+            <div class="progress-fill fill-dark-green" style="width: 60%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Meals -->
+      <section class="meals-section" aria-label="Today's meals">
+        <h2>Today's meals</h2>
+
+        <div class="meal-list">
+          <article class="meal-card">
+            <div class="meal-info">
+              <span class="meal-type">Breakfast</span>
+              <strong class="meal-name">Moi moi and pap</strong>
+            </div>
+            <span class="meal-kcal">320 kcal</span>
+          </article>
+
+          <article class="meal-card">
+            <div class="meal-info">
+              <span class="meal-type">Lunch</span>
+              <strong class="meal-name">Jollof rice, 1 plate</strong>
+            </div>
+            <span class="meal-kcal">540 kcal</span>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="dashboard.html" class="nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="foodlog.html" class="nav-item">
+        <i class="fa-solid fa-list-ul"></i>
+        <span>Food Log</span>
+      </a>
+
+      <a href="activity.html" class="nav-item">
+        <i class="fa-solid fa-wave-square"></i>
+        <span>Activity</span>
+      </a>
+
+      <a href="trends.html" class="nav-item">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Trends</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

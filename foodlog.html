@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Food Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+    <link rel="stylesheet" href="Styles/apps.css"></head>
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="page-content">
+      <header class="page-header">
+        <h1>Food Log</h1>
+      </header>
+
+      <!-- Horizontal Day Selector -->
+      <div class="day-pills" role="tablist" aria-label="Select day">
+        <button type="button" class="day-pill">Wed 18</button>
+        <button type="button" class="day-pill">Thu 19</button>
+        <button type="button" class="day-pill">Fri 20</button>
+        <button type="button" class="day-pill active">Sat 21</button>
+      </div>
+
+      <!-- Remaining Calories Banner -->
+      <div class="remaining-card">
+        <span class="remaining-label">Remaining today</span>
+        <strong class="remaining-value">760 kcal</strong>
+      </div>
+
+      <!-- Meal Sections -->
+      <div class="meal-sections">
+        <!-- Breakfast -->
+        <section class="meal-group">
+          <div class="meal-group-header">
+            <h2>Breakfast</h2>
+            <span class="group-kcal">320 kcal</span>
+          </div>
+
+          <article class="food-entry-card">
+            <div class="food-details">
+              <strong>Moi moi and pap</strong>
+              <span>1 wrap, 1 cup</span>
+            </div>
+            <span class="food-kcal">320 kcal</span>
+          </article>
+
+          <button type="button" class="add-food-btn">
+            <i class="fa-solid fa-plus"></i> Add food
+          </button>
+        </section>
+
+        <!-- Lunch -->
+        <section class="meal-group">
+          <div class="meal-group-header">
+            <h2>Lunch</h2>
+            <span class="group-kcal">540 kcal</span>
+          </div>
+
+          <article class="food-entry-card">
+            <div class="food-details">
+              <strong>Jollof rice</strong>
+              <span>1 plate</span>
+            </div>
+            <span class="food-kcal">540 kcal</span>
+          </article>
+
+          <button type="button" class="add-food-btn">
+            <i class="fa-solid fa-plus"></i> Add food
+          </button>
+        </section>
+
+        <!-- Dinner -->
+        <section class="meal-group">
+          <div class="meal-group-header">
+            <h2>Dinner</h2>
+            <span class="group-kcal">0 kcal</span>
+          </div>
+
+          <button type="button" class="add-food-btn">
+            <i class="fa-solid fa-plus"></i> Add food
+          </button>
+        </section>
+
+        <!-- Snack -->
+        <section class="meal-group">
+          <div class="meal-group-header">
+            <h2>Snack</h2>
+            <span class="group-kcal">0 kcal</span>
+          </div>
+
+          <button type="button" class="add-food-btn">
+            <i class="fa-solid fa-plus"></i> Add food
+          </button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="foodlog.html" class="nav-item active">
+        <i class="fa-solid fa-list-ul"></i>
+        <span>Food Log</span>
+      </a>
+
+      <a href="activity.html" class="nav-item">
+        <i class="fa-solid fa-wave-square"></i>
+        <span>Activity</span>
+      </a>
+
+      <a href="trends.html" class="nav-item">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Trends</span>
+      </a>
+
+      <a href="profile.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

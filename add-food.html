@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Add Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+  <link rel="stylesheet" href="Styles/add-food.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="add-food-content">
+      <!-- Top Back Header -->
+      <header class="af-header">
+        <a href="foodlog.html" class="back-link" aria-label="Back to Food Log">
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+        <h1>Add food</h1>
+      </header>
+
+      <!-- Search Input -->
+      <div class="search-section">
+        <label for="foodSearch" class="search-label">Search</label>
+        <input
+          id="foodSearch"
+          type="search"
+          class="search-input"
+          placeholder="Search foods and recipes"
+        />
+      </div>
+
+      <!-- Category Filter Pills (<a> tags for easy routing/linking) -->
+      <nav class="category-pills" aria-label="Food categories">
+        <a href="#all" class="category-pill active">All</a>
+        <a href="#soups" class="category-pill">Soups</a>
+        <a href="#swallows" class="category-pill">Swallows</a>
+        <a href="#rice" class="category-pill">Rice</a>
+        <a href="#snacks" class="category-pill">Snacks</a>
+      </nav>
+
+      <!-- Published Sources Toggle -->
+      <div class="source-toggle-row">
+        <span class="source-label">Published sources only</span>
+        <label class="toggle-switch">
+          <input type="checkbox" checked aria-label="Published sources only" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Food Results List (<a> tags for linking to food detail/portion view) -->
+      <section class="food-results" aria-label="Food results">
+        <a href="" class="food-result-card">
+          <div class="food-result-meta">
+            <strong class="food-result-name">Jollof rice</strong>
+            <span class="food-result-sub">1 plate · Rice dishes</span>
+          </div>
+          <span class="food-result-kcal">540 kcal</span>
+        </a>
+
+        <a href="" class="food-result-card">
+          <div class="food-result-meta">
+            <strong class="food-result-name">Eba with egusi soup</strong>
+            <span class="food-result-sub">1 wrap + 1 ladle · Swallows</span>
+          </div>
+          <span class="food-result-kcal">620 kcal</span>
+        </a>
+
+        <a href="" class="food-result-card">
+          <div class="food-result-meta">
+            <strong class="food-result-name">Fried plantain (dodo)</strong>
+            <span class="food-result-sub">5 slices · Snacks</span>
+          </div>
+          <span class="food-result-kcal">180 kcal</span>
+        </a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
