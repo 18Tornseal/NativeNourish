@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="Styles/authentication.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="auth-container auth-login-layout">
+      <!-- Top Emblem & Welcome Copy -->
+      <div class="auth-hero">
+        <svg class="emblem-svg" viewBox="0 0 100 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Leaf with center vein -->
+          <path
+            d="M50 8C50 8 28 24 28 41C28 53.5 37.5 61 50 61C62.5 61 72 53.5 72 41C72 24 50 8 50 8Z"
+            fill="#0A6B35"
+          />
+          <path
+            d="M50 8C62.5 20 72 30 72 41C72 53.5 62.5 61 50 61V8Z"
+            fill="#38A84F"
+          />
+          <line x1="50" y1="22" x2="50" y2="57" stroke="#074B25" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- Small orange accent dots on either side of stem -->
+          <circle cx="38" cy="52" r="3" fill="#F48024" />
+          <circle cx="62" cy="52" r="3" fill="#F48024" />
+
+          <!-- Bowl -->
+          <path
+            d="M21 56H79C79 73.1208 65.0163 87 50 87C34.9837 87 21 73.1208 21 56Z"
+            fill="#F48024"
+          />
+        </svg>
+
+        <h1>Welcome back</h1>
+        <p class="auth-subtitle">Log in to track today's meals</p>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form" action="setup.html">
+        <div class="input-group">
+          <label for="loginEmail" class="input-label">Email</label>
+          <input
+            id="loginEmail"
+            type="email"
+            class="auth-input"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword" class="input-label">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            class="auth-input"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="forgot-row">
+          <a href="#forgot-password" class="auth-inline-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-auth-primary">Log in</button>
+      </form>
+
+      <!-- Switch to Sign Up -->
+      <p class="auth-switch-text">
+        New here? <a href="signup.html" class="auth-inline-link">Sign up</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

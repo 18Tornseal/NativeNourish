@@ -1,0 +1,230 @@
+:root {
+  --canvas-bg: #f8f2e4;
+  --card-white: #ffffff;
+  --brand-green: #0a6b35;
+  --brand-green-hover: #08572b;
+  --text-dark: #252523;
+  --text-muted: #76736b;
+  --border-default: #e5dfd1;
+  --track-bg: #e5dec9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #171717;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.mobile-screen {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--canvas-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.setup-wrapper {
+  flex: 1;
+  padding: 28px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Top Header */
+.setup-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--brand-green);
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.setup-header h1 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.step-indicator {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Progress Bar */
+.step-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: var(--track-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.step-progress-fill {
+  height: 100%;
+  background-color: var(--brand-green);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* Heading Copy */
+.step-copy {
+  margin-bottom: 20px;
+}
+
+.step-copy h2 {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--brand-green);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.step-copy p {
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.step-copy p:empty {
+  display: none;
+}
+
+/* Step 1 & Step 2 Form Inputs */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-block.mt-target {
+  margin-top: 18px;
+}
+
+.input-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.setup-input {
+  width: 100%;
+  background-color: var(--card-white);
+  border: 1.5px solid var(--border-default);
+  border-radius: 16px;
+  padding: 15px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  outline: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.setup-input:focus {
+  border-color: var(--brand-green);
+  color: var(--text-dark);
+}
+
+/* Selectable Option Cards (Steps 2, 3, 4) */
+.option-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.option-card {
+  width: 100%;
+  background-color: var(--card-white);
+  border: 1.5px solid var(--border-default);
+  border-radius: 18px;
+  padding: 17px 18px;
+  text-align: left;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.option-card:hover {
+  border-color: rgba(10, 107, 53, 0.45);
+}
+
+.option-card.selected {
+  border: 2px solid var(--brand-green);
+}
+
+.option-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.option-desc {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Bottom Primary CTA */
+.setup-footer {
+  padding-top: 28px;
+}
+
+.btn-setup-primary {
+  width: 100%;
+  background-color: var(--brand-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 17px 24px;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-setup-primary:hover {
+  background-color: var(--brand-green-hover);
+}
+
+.btn-setup-primary:active {
+  transform: scale(0.99);
+}

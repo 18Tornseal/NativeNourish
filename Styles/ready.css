@@ -1,0 +1,172 @@
+:root {
+  --canvas-bg: #f8f2e4;
+  --card-white: #ffffff;
+  --brand-green: #0a6b35;
+  --brand-green-hover: #08572b;
+  --accent-orange: #f48024;
+  --text-dark: #252523;
+  --text-muted: #76736b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #171717;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.mobile-screen {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--canvas-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.plan-container {
+  flex: 1;
+  padding: 56px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.plan-heading {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--brand-green);
+  text-align: center;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 34px;
+}
+
+/* Calorie Ring */
+.plan-ring-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.plan-ring-wrapper {
+  position: relative;
+  width: 214px;
+  height: 214px;
+}
+
+.plan-ring-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.plan-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.plan-kcal-val {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.plan-kcal-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Macro Cards */
+.plan-macros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin-bottom: 24px;
+}
+
+.plan-macro-card {
+  background-color: var(--card-white);
+  border-radius: 18px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.plan-macro-val {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.02em;
+}
+
+.plan-macro-label {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Secondary Link */
+.plan-explanation-link {
+  text-align: center;
+}
+
+.plan-explanation-link a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-green);
+  text-decoration: none;
+}
+
+.plan-explanation-link a:hover {
+  text-decoration: underline;
+}
+
+/* Bottom Dashboard Link CTA */
+.plan-cta-wrapper {
+  padding-top: 32px;
+}
+
+.btn-dashboard-link {
+  display: block;
+  width: 100%;
+  background-color: var(--brand-green);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 999px;
+  padding: 17px 24px;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-dashboard-link:hover {
+  background-color: var(--brand-green-hover);
+}
+
+.btn-dashboard-link:active {
+  transform: scale(0.99);
+}

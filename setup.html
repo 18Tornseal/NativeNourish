@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Account Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+  <link rel="stylesheet" href="Styles/setup.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="setup-wrapper">
+      <!-- Top Bar & Step Progress -->
+      <div>
+        <header class="setup-header">
+          <button type="button" class="back-btn" id="backBtn" aria-label="Previous step">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <h1 id="topTitle">About you</h1>
+        </header>
+
+        <p class="step-indicator" id="stepIndicator">Step 1 of 4</p>
+
+        <div class="step-progress-track">
+          <div class="step-progress-fill" id="progressFill" style="width: 25%"></div>
+        </div>
+
+        <!-- Step Heading & Subtitle -->
+        <div class="step-copy">
+          <h2 id="mainHeading">Tell us about you</h2>
+          <p id="subHeading">We use this to work out your calories</p>
+        </div>
+
+        <!-- Dynamic Step Content Area -->
+        <div id="stepBody"></div>
+      </div>
+
+      <!-- Bottom Primary CTA -->
+      <div class="setup-footer">
+        <button type="button" class="btn-setup-primary" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </main>
+
+</body>
+<script src="Scripts/setup.js"></script>
+<script src="/js/all.min.js"></script>
+</html>

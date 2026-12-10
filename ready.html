@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Your Daily Plan Is Ready</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="Styles/ready.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="plan-container">
+      <div class="plan-top-group">
+        <!-- Headline -->
+        <h1 class="plan-heading">Your daily plan is ready</h1>
+
+        <!-- Full Orange Calorie Ring -->
+        <div class="plan-ring-section" aria-label="Daily calorie target">
+          <div class="plan-ring-wrapper">
+            <svg class="plan-ring-svg" viewBox="0 0 220 220">
+              <circle
+                cx="110"
+                cy="110"
+                r="88"
+                fill="none"
+                stroke="#F48024"
+                stroke-width="14"
+              />
+            </svg>
+            <div class="plan-ring-center">
+              <strong class="plan-kcal-val">2,000</strong>
+              <span class="plan-kcal-sub">kcal per day</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Macro Target Cards -->
+        <section class="plan-macros-grid" aria-label="Daily macronutrient targets">
+          <div class="plan-macro-card">
+            <strong class="plan-macro-val">90 g</strong>
+            <span class="plan-macro-label">Protein</span>
+          </div>
+
+          <div class="plan-macro-card">
+            <strong class="plan-macro-val">250 g</strong>
+            <span class="plan-macro-label">Carbs</span>
+          </div>
+
+          <div class="plan-macro-card">
+            <strong class="plan-macro-val">65 g</strong>
+            <span class="plan-macro-label">Fat</span>
+          </div>
+        </section>
+
+        <!-- Secondary Link -->
+        <div class="plan-explanation-link">
+          <a href="#how-we-worked-this-out">How we worked this out</a>
+        </div>
+      </div>
+
+      <!-- Primary Link CTA to Dashboard -->
+      <div class="plan-cta-wrapper">
+        <a href="dashboard.html" class="btn-dashboard-link">Go to my dashboard</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
