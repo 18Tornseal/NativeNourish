@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+    <link rel="stylesheet" href="Styles/apps.css"></head>
+<body>
+  <main class="mobile-screen">
+    <div class="page-content">
+      <!-- Top Page Header with Settings Link -->
+      <header class="page-header profile-top-header">
+        <h1>Profile</h1>
+        <a href="settings.html" class="settings-link">Settings</a>
+      </header>
+
+      <!-- Avatar & Name -->
+      <section class="profile-hero" aria-label="User identity">
+        <div class="profile-avatar-lg">Be</div>
+        <h2 class="profile-name">Benjamin</h2>
+      </section>
+
+      <!-- Weight / BMI / Target Cards + Goal Progress -->
+      <section class="goal-summary" aria-label="Weight goal progress">
+        <div class="body-metrics-grid">
+          <div class="body-metric-card">
+            <strong class="body-metric-val">72 kg</strong>
+            <span class="body-metric-label">Weight</span>
+          </div>
+
+          <div class="body-metric-card">
+            <strong class="body-metric-val">24.1</strong>
+            <span class="body-metric-label">BMI</span>
+          </div>
+
+          <div class="body-metric-card">
+            <strong class="body-metric-val">65 kg</strong>
+            <span class="body-metric-label">Target</span>
+          </div>
+        </div>
+
+        <div class="goal-progress-track">
+          <div class="goal-progress-fill" style="width: 40%;"></div>
+        </div>
+        <p class="goal-progress-caption">40% of the way to your goal</p>
+      </section>
+
+      <!-- Energy & Calorie Rows -->
+      <section class="energy-list" aria-label="Energy and calorie targets">
+        <div class="energy-row">
+          <span class="energy-label">Base burn</span>
+          <strong class="energy-val">1,520 kcal</strong>
+        </div>
+
+        <div class="energy-row">
+          <span class="energy-label">Daily energy (TDEE)</span>
+          <strong class="energy-val">2,200 kcal</strong>
+        </div>
+
+        <div class="energy-row">
+          <span class="energy-label">Calorie target</span>
+          <strong class="energy-val">2,000 kcal</strong>
+        </div>
+      </section>
+
+      <!-- Outlined Edit Profile CTA -->
+      <div class="edit-profile-wrapper">
+        <a href="profile-edit.html"class="impromptu-settings">
+            <button type="button" class="btn-outline-green">Edit profile</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="dashboard.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="foodlog.html" class="nav-item">
+        <i class="fa-solid fa-list-ul"></i>
+        <span>Food Log</span>
+      </a>
+
+      <a href="activity.html" class="nav-item">
+        <i class="fa-solid fa-wave-square"></i>
+        <span>Activity</span>
+      </a>
+
+      <a href="trends.html" class="nav-item">
+        <i class="fa-solid fa-chart-simple"></i>
+        <span>Trends</span>
+      </a>
+
+      <a href="profile.html" class="nav-item active">
+        <i class="fa-regular fa-user"></i>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

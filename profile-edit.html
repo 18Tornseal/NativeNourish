@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Edit Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+  <link rel="stylesheet" href="Styles/profile-settings.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <form class="edit-profile-form" action="profile.html">
+      <div class="ps-content">
+        <!-- Back Header -->
+        <header class="ps-header">
+          <a href="profile.html" class="back-btn" aria-label="Back to Profile">
+            <i class="fa-solid fa-chevron-left"></i>
+          </a>
+          <h1>Edit profile</h1>
+        </header>
+
+        <!-- Name -->
+        <div class="field-group full-width">
+          <label for="profileName" class="field-label">Name</label>
+          <input id="profileName" type="text" class="field-input" value="Jane" />
+        </div>
+
+        <!-- Age & Sex -->
+        <div class="two-col-fields">
+          <div class="field-group">
+            <label for="profileAge" class="field-label">Age</label>
+            <input id="profileAge" type="number" class="field-input" value="22" />
+          </div>
+
+          <div class="field-group">
+            <label for="profileSex" class="field-label">Sex</label>
+            <input id="profileSex" type="text" class="field-input" value="Female" />
+          </div>
+        </div>
+
+        <!-- Height & Weight -->
+        <div class="two-col-fields">
+          <div class="field-group">
+            <label for="profileHeight" class="field-label">Height (cm)</label>
+            <input id="profileHeight" type="number" class="field-input" value="165" />
+          </div>
+
+          <div class="field-group">
+            <label for="profileWeight" class="field-label">Weight (kg)</label>
+            <input id="profileWeight" type="number" class="field-input" value="72" />
+          </div>
+        </div>
+
+        <!-- Target Weight -->
+        <div class="field-group full-width">
+          <label for="profileTargetWeight" class="field-label">Target weight (kg)</label>
+          <input id="profileTargetWeight" type="number" class="field-input" value="65" />
+        </div>
+
+        <!-- Activity Level -->
+        <div class="field-group full-width">
+          <span class="field-label">Activity level</span>
+          <div class="activity-chips" role="group" aria-label="Activity level">
+            <button type="button" class="chip-btn">Light</button>
+            <button type="button" class="chip-btn active">Moderate</button>
+            <button type="button" class="chip-btn">Active</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky/Bottom Save Button -->
+      <div class="save-cta-bar">
+        <button type="submit" class="btn-save-pill">Save</button>
+      </div>
+    </form>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

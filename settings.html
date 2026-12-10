@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Native Nourish - Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  /> -->
+  <link rel="stylesheet" href="Styles/profile-settings.css" />
+</head>
+<body>
+  <main class="mobile-screen">
+    <div class="ps-content">
+      <!-- Back Header -->
+      <header class="ps-header">
+        <a href="profile.html" class="back-btn" aria-label="Back to Profile">
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+        <h1>Settings</h1>
+      </header>
+
+      <!-- Appearance -->
+      <section class="settings-section" aria-label="Appearance">
+        <h2 class="section-label">Appearance</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <span class="setting-title">Dark mode</span>
+            <label class="toggle-switch">
+              <input type="checkbox" aria-label="Dark mode" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-title">Accent colour</span>
+            <div class="swatch-group" role="radiogroup" aria-label="Accent colour">
+              <button type="button" class="color-swatch swatch-forest active" aria-label="Forest green"></button>
+              <button type="button" class="color-swatch swatch-orange" aria-label="Orange"></button>
+              <button type="button" class="color-swatch swatch-leaf" aria-label="Bright green"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Units -->
+      <section class="settings-section" aria-label="Units">
+        <h2 class="section-label">Units</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <span class="setting-title">Weight in lbs</span>
+            <label class="toggle-switch">
+              <input type="checkbox" aria-label="Weight in lbs" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-title">Height in inches</span>
+            <label class="toggle-switch">
+              <input type="checkbox" aria-label="Height in inches" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Eating Style -->
+      <section class="settings-section" aria-label="Eating style">
+        <h2 class="section-label">Eating style</h2>
+        <button type="button" class="settings-card selector-row">
+          <span class="setting-title">West African Heritage</span>
+          <i class="fa-solid fa-chevron-right chevron-muted"></i>
+        </button>
+      </section>
+
+      <!-- Reminders -->
+      <section class="settings-section" aria-label="Reminders">
+        <h2 class="section-label">Reminders</h2>
+        <div class="settings-card">
+          <div class="setting-row">
+            <span class="setting-title">Meal reminders (coming soon)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" aria-label="Meal reminders" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <span class="setting-title">Water reminders (coming soon)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" aria-label="Water reminders" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Storage -->
+      <section class="settings-section" aria-label="Storage">
+        <h2 class="section-label">Storage</h2>
+        <button type="button" class="settings-card action-row">
+          <span class="danger-action-text">Clear today's meal logs</span>
+        </button>
+      </section>
+
+      <!-- Admin -->
+      <section class="settings-section" aria-label="Admin">
+        <h2 class="section-label">Admin</h2>
+        <button type="button" class="settings-card action-row">
+          <span class="admin-action-text">Admin area (PIN)</span>
+        </button>
+      </section>
+    </div>
+  </main>
+</body>
+<script src="/js/all.min.js"></script>
+</html>

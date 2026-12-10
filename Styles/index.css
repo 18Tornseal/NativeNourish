@@ -1,0 +1,208 @@
+:root {
+  --header-bg: #262626;
+  --canvas-bg: #f8f2e4;
+  --card-mint: #d3ecd3;
+  --brand-green: #0a6b35;
+  --brand-green-hover: #08572b;
+  --text-muted: #6e6c65;
+  --dot-inactive: #dcd4c3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #171717;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.mobile-screen {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background-color: var(--canvas-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Top Navigation Bar */
+.top-bar {
+  background-color: var(--header-bg);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.brand-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-header {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-header:hover {
+  opacity: 0.9;
+}
+
+.btn-login {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-signup {
+  background-color: #ffffff;
+  color: #181818;
+  border: 1px solid #ffffff;
+}
+
+/* Main Onboarding Content */
+.onboarding-body {
+  flex: 1;
+  padding: 28px 26px 34px;
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.skip-link {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--brand-green);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.skip-link:hover {
+  text-decoration: underline;
+}
+
+/* Illustration Card */
+.illustration-card {
+  width: 100%;
+  aspect-ratio: 1 / 0.96;
+  background-color: var(--card-mint);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.slide-svg {
+  width: 62%;
+  max-width: 235px;
+  height: auto;
+}
+
+/* Copy Section */
+.copy-block h1 {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--brand-green);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.copy-block p {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 340px;
+}
+
+/* Pagination Dots */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 26px;
+  margin-bottom: auto;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background-color: var(--dot-inactive);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dot.active {
+  width: 28px;
+  background-color: var(--brand-green);
+}
+
+/* Bottom Primary CTA */
+.cta-wrapper {
+  padding-top: 32px;
+}
+
+.btn-next {
+  width: 100%;
+  background-color: var(--brand-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 17px 24px;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-next:hover {
+  background-color: var(--brand-green-hover);
+}
+
+.btn-next:active {
+  transform: scale(0.99);
+}
