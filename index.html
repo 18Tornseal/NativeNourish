@@ -1,70 +1,1223 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Native Nourish - Onboarding</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="stylesheet" href="Styles/index.css">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap"
-    rel="stylesheet"
-  />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Native Nourish</title>
+  <meta name="description" content="Native Nourish: track African meals, steps, water and fasting.">
+  <meta name="theme-color" content="#fff6e5">
+
+  <!-- Apply the saved (or system) theme before first paint to avoid a flash -->
+  <script>
+    (function () {
+      var theme = "light", accent = "";
+      try {
+        theme = localStorage.getItem("nn-theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        accent = localStorage.getItem("nn-accent") || "";
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      if (accent) document.documentElement.setAttribute("data-accent", accent);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Styles/styles1.css">
 </head>
 <body>
-  <main class="mobile-screen">
-    <!-- Top Bar -->
-    <header class="top-bar">
-      <a href="#" class="brand">
-        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-          <path d="M7 4h5v5H7a2.5 2.5 0 0 1 0-5z" />
-          <path d="M12 4h3a2.5 2.5 0 0 1 0 5h-3V4z" />
-          <path d="M7 9h5v5H7a2.5 2.5 0 0 1 0-5z" />
-          <path d="M12 9h3a2.5 2.5 0 0 1 0 5h-3V9z" />
-          <path d="M7 14h5v3a2.5 2.5 0 0 1-5 0v-3z" />
+
+<!-- ======================================================================
+     Shared SVG sprite: icons + illustrations. Colours come from CSS variables
+     so the artwork switches with light / dark mode.
+     ====================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18M7 17V8M12 17V4M17 17v-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+
+    <!-- Logo: leaf over a bowl -->
+    <symbol id="art-logo" viewBox="0 0 120 130">
+      <path d="M60 74C32 74 22 50 24 30c22 2 38 20 36 44z" fill="var(--art-leaf-soft)"/>
+      <path d="M60 74c28 0 38-24 36-44-22 2-38 20-36 44z" fill="var(--art-leaf-soft)"/>
+      <path d="M60 2c24 18 26 52 0 78C34 54 36 20 60 2z" fill="var(--art-leaf)"/>
+      <path d="M60 18v56" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M12 80a48 48 0 0 0 96 0z" fill="var(--art-bowl)"/>
+      <rect x="6" y="70" width="108" height="11" rx="5.5" fill="var(--art-bowl-rim)"/>
+    </symbol>
+
+    <!-- Food bowl illustration -->
+    <symbol id="art-bowl" viewBox="0 0 160 144">
+      <path d="M30 76a50 50 0 0 1 100 0z" fill="var(--art-rice)"/>
+      <path d="M80 6c11 9 12 24 0 38-12-14-11-29 0-38z" fill="var(--art-leaf)"/>
+      <path d="M80 16v24" stroke="var(--art-rice)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="52" cy="52" r="4.5" fill="var(--art-dots)"/>
+      <circle cx="108" cy="52" r="4.5" fill="var(--art-dots)"/>
+      <circle cx="80" cy="60" r="4.5" fill="var(--art-dots)"/>
+      <circle cx="64" cy="68" r="4.5" fill="var(--art-dots)"/>
+      <circle cx="98" cy="68" r="4.5" fill="var(--art-dots)"/>
+      <path d="M20 86a60 50 0 0 0 120 0z" fill="var(--art-bowl)"/>
+      <rect x="12" y="75" width="136" height="12" rx="6" fill="var(--art-bowl-rim)"/>
+      <rect x="62" y="130" width="36" height="9" rx="4" fill="var(--art-bowl-rim)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="app" id="app" data-tabs="off">
+
+  <!-- ====================================================================
+       START
+       ==================================================================== -->
+
+  <!-- Splash -->
+  <section class="screen splash" data-screen="splash" data-title="Splash" data-group="Start" tabindex="-1">
+    <div class="screen__body">
+      <svg class="logo logo--xl" viewBox="0 0 120 130" aria-hidden="true"><use href="#art-logo"/></svg>
+      <h1 class="brand-name" style="margin-top:22px"><span class="a">Native</span> <span class="b">Nourish</span></h1>
+      <p class="splash__tag">Eat African. Live healthy.</p>
+    </div>
+    <div class="splash__loader" role="progressbar" aria-label="Loading">
+      <div class="loader"><span id="loaderFill"></span></div>
+    </div>
+  </section>
+
+  <!-- Onboarding 1 -->
+  <section class="screen" data-screen="onboard-1" data-title="Onboarding 1: Food you actually eat" data-group="Start" tabindex="-1">
+    <div class="screen__body">
+      <button class="onboard__skip" data-go="signup">Skip</button>
+      <div class="art-panel"><svg class="bowl" viewBox="0 0 160 144" aria-hidden="true"><use href="#art-bowl"/></svg></div>
+      <h1 class="h1 onboard__title">Food you actually eat</h1>
+      <p class="lead onboard__text">Jollof, egusi, moi moi and more. Native Nourish knows African meals and the portions you really use.</p>
+      <div class="dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="onboard-2">Next</button></div>
+  </section>
+
+  <!-- Onboarding 2 -->
+  <section class="screen" data-screen="onboard-2" data-title="Onboarding 2: Snap your plate" data-group="Start" tabindex="-1">
+    <div class="screen__body">
+      <button class="onboard__skip" data-go="signup">Skip</button>
+      <div class="art-panel">
+        <svg class="bowl" viewBox="0 0 160 144" aria-hidden="true"><use href="#art-bowl"/></svg>
+        <span class="art-panel__badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg></span>
+      </div>
+      <h1 class="h1 onboard__title">Snap your plate, we count the calories</h1>
+      <p class="lead onboard__text">Take a photo of your meal and Native Nourish estimates the calories. You can always fix the numbers.</p>
+      <div class="dots" aria-hidden="true"><span></span><span class="is-on"></span><span></span></div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="onboard-3">Next</button></div>
+  </section>
+
+  <!-- Onboarding 3 -->
+  <section class="screen" data-screen="onboard-3" data-title="Onboarding 3: Track steps, water and fasting" data-group="Start" tabindex="-1">
+    <div class="screen__body">
+      <button class="onboard__skip" data-go="signup">Skip</button>
+      <div class="art-panel">
+        <div class="ring" style="--pct:64;width:62%;aspect-ratio:1">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring__track" cx="50" cy="50" r="44" stroke-width="8"/>
+            <circle class="ring__fill" cx="50" cy="50" r="44" stroke-width="8" pathLength="100" style="stroke:var(--ring-steps)"/>
+          </svg>
+          <div class="ring__center"><span class="ring__big" style="font-size:30px">6,420</span><span class="ring__sub">steps</span></div>
+        </div>
+      </div>
+      <h1 class="h1 onboard__title">Track steps, water and fasting</h1>
+      <p class="lead onboard__text">See your whole day in one place: meals, movement, water and fasting.</p>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span class="is-on"></span></div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="signup">Get started</button></div>
+  </section>
+
+  <!-- ====================================================================
+       ACCOUNT
+       ==================================================================== -->
+
+  <!-- Sign up -->
+  <section class="screen" data-screen="signup" data-title="Create your account" data-group="Account" tabindex="-1">
+    <div class="screen__body">
+      <svg class="logo logo--sm" viewBox="0 0 120 130" aria-hidden="true"><use href="#art-logo"/></svg>
+      <h1 class="h1">Create your account</h1>
+      <p class="lead">Start tracking African meals</p>
+      <form id="signupForm" novalidate>
+        <label class="label label--first" for="su-name">Name</label>
+        <input class="field" id="su-name" type="text" autocomplete="name" placeholder="Your name">
+        <label class="label" for="su-email">Email</label>
+        <input class="field" id="su-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="label" for="su-pass">Password</label>
+        <input class="field" id="su-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+      </form>
+    </div>
+    <div class="screen__foot">
+      <button class="btn btn--primary" data-go="setup-1">Sign up</button>
+      <p class="center muted small">Already have an account? <button class="link" data-go="login">Log in</button></p>
+    </div>
+  </section>
+
+  <!-- Log in -->
+  <section class="screen" data-screen="login" data-title="Welcome back" data-group="Account" tabindex="-1">
+    <div class="screen__body">
+      <svg class="logo logo--lg" viewBox="0 0 120 130" aria-hidden="true"><use href="#art-logo"/></svg>
+      <h1 class="h1 center">Welcome back</h1>
+      <p class="lead center">Log in to track today's meals</p>
+      <form id="loginForm" novalidate>
+        <label class="label label--first" for="li-email">Email</label>
+        <input class="field" id="li-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="label" for="li-pass">Password</label>
+        <input class="field" id="li-pass" type="password" autocomplete="current-password" placeholder="Enter your password">
+        <div style="text-align:right;margin:12px 0 18px"><button type="button" class="link" data-toast="Password reset isn't available in this prototype">Forgot password?</button></div>
+        <button type="button" class="btn btn--primary" data-tab-reset="dashboard">Log in</button>
+      </form>
+    </div>
+    <div class="screen__foot">
+      <p class="center muted small">New here? <button class="link" data-go="signup">Sign up</button></p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SET-UP (4 steps) + PLAN
+       ==================================================================== -->
+
+  <!-- Step 1 -->
+  <section class="screen" data-screen="setup-1" data-title="Setup 1: About you" data-group="Set-up" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">About you</span></div>
+      <p class="step-meta">Step 1 of 4</p>
+      <div class="progress" style="--pct:25%"><span></span></div>
+      <h1 class="h1">Tell us about you</h1>
+      <p class="lead">We use this to work out your calories</p>
+      <div class="row row--2" style="margin-top:6px">
+        <div><label class="label" for="s-age">Age</label><input class="field" id="s-age" type="number" inputmode="numeric" placeholder="22"></div>
+        <div><label class="label" for="s-sex">Sex</label>
+          <select class="field" id="s-sex"><option>Female</option><option>Male</option></select></div>
+        <div><label class="label" for="s-height">Height (cm)</label><input class="field" id="s-height" type="number" inputmode="numeric" placeholder="165"></div>
+        <div><label class="label" for="s-weight">Weight (kg)</label><input class="field" id="s-weight" type="number" inputmode="decimal" placeholder="72"></div>
+      </div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="setup-2">Next</button></div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="screen" data-screen="setup-2" data-title="Setup 2: Your goal" data-group="Set-up" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Your goal</span></div>
+      <p class="step-meta">Step 2 of 4</p>
+      <div class="progress" style="--pct:50%"><span></span></div>
+      <h1 class="h1">What's your goal?</h1>
+      <p class="lead">We set your calories to match</p>
+      <div class="choices" data-single>
+        <button class="choice" aria-pressed="true"><span class="choice__title">Lose weight</span><span class="choice__desc">Eat a little less than you burn</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Maintain weight</span><span class="choice__desc">Stay where you are</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Gain weight</span><span class="choice__desc">Eat a little more than you burn</span></button>
+      </div>
+      <label class="label" for="s-target" style="margin-top:20px">Target weight (kg)</label>
+      <input class="field" id="s-target" type="number" inputmode="decimal" placeholder="65">
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="setup-3">Next</button></div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="screen" data-screen="setup-3" data-title="Setup 3: Activity level" data-group="Set-up" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Activity level</span></div>
+      <p class="step-meta">Step 3 of 4</p>
+      <div class="progress" style="--pct:75%"><span></span></div>
+      <h1 class="h1">How active are you?</h1>
+      <div class="choices" data-single>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Mostly sitting</span><span class="choice__desc">Desk or classes most of the day</span></button>
+        <button class="choice" aria-pressed="true"><span class="choice__title">Lightly active</span><span class="choice__desc">Walking around campus</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Moderately active</span><span class="choice__desc">Exercise 3 to 4 days a week</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Very active</span><span class="choice__desc">Hard exercise most days</span></button>
+      </div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="setup-4">Next</button></div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="screen" data-screen="setup-4" data-title="Setup 4: Eating style" data-group="Set-up" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Eating style</span></div>
+      <p class="step-meta">Step 4 of 4</p>
+      <div class="progress" style="--pct:100%"><span></span></div>
+      <h1 class="h1">How do you like to eat?</h1>
+      <div class="choices" data-single>
+        <button class="choice" aria-pressed="true"><span class="choice__title">West African Heritage</span><span class="choice__desc">Rice, swallows, soups and stews</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">High Protein</span><span class="choice__desc">More fish, eggs, beans and meat</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Balanced</span><span class="choice__desc">A bit of everything</span></button>
+        <button class="choice" aria-pressed="false"><span class="choice__title">Low Carb</span><span class="choice__desc">Fewer swallows and rice</span></button>
+      </div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-go="plan">Finish</button></div>
+  </section>
+
+  <!-- Plan (with "How we worked this out" bottom sheet) -->
+  <section class="screen" data-screen="plan" data-title="Your daily plan" data-group="Set-up" tabindex="-1">
+    <div class="screen__body">
+      <svg class="logo logo--lg" viewBox="0 0 120 130" aria-hidden="true" style="width:72px"><use href="#art-logo"/></svg>
+      <h1 class="h1 center">Your daily plan is ready</h1>
+      <div class="ring plan-ring" style="--pct:100">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring__track" cx="50" cy="50" r="43" stroke-width="8"/>
+          <circle class="ring__fill" cx="50" cy="50" r="43" stroke-width="8" pathLength="100"/>
         </svg>
-        <span>Native Nourish</span>
-      </a>
-
-      <div class="auth-actions">
-        <button type="button" class="btn-header btn-login">Log in</button>
-        <button type="button" class="btn-header btn-signup">Sign up for free</button>
+        <div class="ring__center"><span class="ring__big" style="font-size:30px">2,000</span><span class="ring__sub">kcal per day</span></div>
       </div>
-    </header>
+      <div class="macro-tiles">
+        <div class="tile"><span class="tile__value">90 g</span><span class="tile__label">Protein</span></div>
+        <div class="tile"><span class="tile__value">250 g</span><span class="tile__label">Carbs</span></div>
+        <div class="tile"><span class="tile__value">65 g</span><span class="tile__label">Fat</span></div>
+      </div>
+      <button class="link link--center" data-sheet="open" style="margin-top:14px">How we worked this out</button>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-tab-reset="dashboard">Go to my dashboard</button></div>
 
-    <!-- Main Content -->
-    <section class="onboarding-body">
-      <div class="skip-row">
-        <button type="button" class="skip-link" id="skipBtn">Skip</button>
+    <div class="sheet-scrim" data-sheet="close"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="How we worked this out">
+      <div class="sheet__handle"></div>
+      <h2 class="h2" style="font-size:19px;padding:0 8px 6px">How we worked this out</h2>
+      <div class="sheet__row"><div><strong>Base burn (BMR)</strong><span class="muted">Energy your body uses at rest</span></div><span class="v">1,520 kcal</span></div>
+      <div class="sheet__row"><div><strong>Daily energy (TDEE)</strong><span class="muted">Base burn plus activity</span></div><span class="v">2,200 kcal</span></div>
+      <div class="sheet__row"><div><strong>Calorie target</strong><span class="muted">Set for your goal</span></div><span class="v">2,000 kcal</span></div>
+      <button class="btn btn--primary" data-sheet="close" style="margin-top:12px">Got it</button>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       MAIN TABS
+       ==================================================================== -->
+
+  <!-- Dashboard -->
+  <section class="screen" data-screen="dashboard" data-title="Dashboard" data-group="Main tabs" tabindex="-1">
+    <div class="screen__body screen__body--tab">
+      <div class="dash-head">
+        <div>
+          <p class="dash-head__date">Saturday, 21 Nov</p>
+          <h1 class="dash-head__hello">Good morning, <span class="js-name">Jane</span></h1>
+        </div>
+        <button class="avatar js-initial" data-tab="profile" aria-label="Open profile">J</button>
       </div>
 
-      <!-- Illustration Card (JS injects the SVG here) -->
-      <div class="illustration-card" id="illustrationContainer"></div>
-
-      <!-- Copy -->
-      <div class="copy-block">
-        <h1 id="slideTitle">Food you actually eat</h1>
-        <p id="slideDesc">
-          Jollof, egusi, moi moi and more. Native Nourish knows African meals and the portions you
-          really use.
-        </p>
+      <div class="card summary" style="margin-top:14px;flex-wrap:wrap;padding:18px 18px 16px">
+        <div class="ring summary__ring" style="--pct:62">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring__track" cx="50" cy="50" r="42" stroke-width="14"/>
+            <circle class="ring__fill" cx="50" cy="50" r="42" stroke-width="14" pathLength="100"/>
+          </svg>
+          <div class="ring__center"><span class="ring__big">1,240</span><span class="ring__sub" style="font-size:11px">kcal eaten</span></div>
+        </div>
+        <div class="summary__facts">
+          <div><span class="fact__label">Daily target</span><span class="fact__value">2,000 kcal</span></div>
+          <div><span class="fact__label">Burned</span><span class="fact__value">320 kcal</span></div>
+        </div>
+        <div style="flex-basis:100%">
+          <div class="macro"><div class="macro__head"><span>Protein</span><span>48 / 90 g</span></div><div class="bar"><span class="bar__fill bar__fill--protein" style="--pct:53%"></span></div></div>
+          <div class="macro"><div class="macro__head"><span>Carbs</span><span>150 / 250 g</span></div><div class="bar"><span class="bar__fill bar__fill--carbs" style="--pct:60%"></span></div></div>
+          <div class="macro"><div class="macro__head"><span>Fat</span><span>30 / 65 g</span></div><div class="bar"><span class="bar__fill bar__fill--fat" style="--pct:46%"></span></div></div>
+        </div>
       </div>
 
-      <!-- Pagination Indicator -->
-      <div class="pagination" aria-label="Onboarding progress">
-        <span class="dot active" data-index="0"></span>
-        <span class="dot" data-index="1"></span>
-        <span class="dot" data-index="2"></span>
+      <div class="quick">
+        <button class="quick__item" data-go="scan-permission"><span class="quick__icon quick__icon--accent"><svg class="icon" viewBox="0 0 24 24"><use href="#i-camera"/></svg></span>Scan food</button>
+        <button class="quick__item" data-go="search"><span class="quick__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>Search</button>
+        <button class="quick__item" data-go="recipes"><span class="quick__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg></span>Recipes</button>
+        <button class="quick__item" data-go="custom-food"><span class="quick__icon"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>Add</button>
       </div>
 
-      <!-- Bottom Button -->
-      <div class="cta-wrapper">
-        <button type="button" class="btn-next" id="nextBtn">Next</button>
+      <div class="mini-grid">
+        <div class="mini"><p class="mini__label">Steps</p><p class="mini__value">6,420</p><div class="bar"><span class="bar__fill bar__fill--steps" style="--pct:64%"></span></div></div>
+        <button class="mini" data-go="water" aria-label="Open water tracker"><p class="mini__label">Water</p><p class="mini__value" id="dashWaterText">1.2 / 2 L</p><div class="bar"><span class="bar__fill bar__fill--water" id="dashWaterBar" style="--pct:60%"></span></div></button>
       </div>
-    </section>
-  </main>
 
+      <h2 class="section-title">Today's meals</h2>
+      <div class="meal-row"><div><span class="meal-row__type">Breakfast</span><span class="meal-row__name">Moi moi and pap</span></div><span class="meal-row__kcal">320 kcal</span></div>
+      <div class="meal-row"><div><span class="meal-row__type">Lunch</span><span class="meal-row__name">Jollof rice, 1 plate</span></div><span class="meal-row__kcal">540 kcal</span></div>
+    </div>
+  </section>
+
+  <!-- Food log -->
+  <section class="screen" data-screen="foodlog" data-title="Food log" data-group="Main tabs" tabindex="-1">
+    <div class="screen__body screen__body--tab">
+      <h1 class="page-title">Food Log</h1>
+      <div class="chips chips--scroll" data-single role="group" aria-label="Day" style="margin-top:0">
+        <button class="chip" aria-pressed="false">Wed 18</button>
+        <button class="chip" aria-pressed="false">Thu 19</button>
+        <button class="chip" aria-pressed="false">Fri 20</button>
+        <button class="chip" aria-pressed="true">Sat 21</button>
+      </div>
+      <div class="card remaining"><span>Remaining today</span><strong>760 kcal</strong></div>
+
+      <div class="meal-block">
+        <div class="meal-block__head"><h2>Breakfast</h2><span>320 kcal</span></div>
+        <div class="list-row"><div class="list-row__main"><span class="list-row__title">Moi moi and pap</span><span class="list-row__sub">1 wrap, 1 cup</span></div><span class="list-row__value">320 kcal</span></div>
+        <button class="add-food" data-go="search">+ Add food</button>
+      </div>
+      <div class="meal-block">
+        <div class="meal-block__head"><h2>Lunch</h2><span>540 kcal</span></div>
+        <div class="list-row"><div class="list-row__main"><span class="list-row__title">Jollof rice</span><span class="list-row__sub">1 plate</span></div><span class="list-row__value">540 kcal</span></div>
+        <button class="add-food" data-go="search">+ Add food</button>
+      </div>
+      <div class="meal-block">
+        <div class="meal-block__head"><h2>Dinner</h2><span>0 kcal</span></div>
+        <button class="add-food" data-go="search" style="margin-top:0">+ Add food</button>
+      </div>
+      <div class="meal-block">
+        <div class="meal-block__head"><h2>Snack</h2><span>0 kcal</span></div>
+        <button class="add-food" data-go="search" style="margin-top:0">+ Add food</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity -->
+  <section class="screen" data-screen="activity" data-title="Activity" data-group="Main tabs" tabindex="-1">
+    <div class="screen__body screen__body--tab">
+      <h1 class="page-title">Activity</h1>
+      <div class="ring act-ring" style="--pct:64">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring__track" cx="50" cy="50" r="44" stroke-width="7"/>
+          <circle class="ring__fill" cx="50" cy="50" r="44" stroke-width="7" pathLength="100"/>
+        </svg>
+        <div class="ring__center"><span class="ring__big">6,420</span><span class="ring__sub">of 10,000 steps</span></div>
+      </div>
+      <div class="row row--3">
+        <div class="tile"><span class="tile__value" style="font-size:18px">4.8 km</span><span class="tile__label">Distance</span></div>
+        <div class="tile"><span class="tile__value" style="font-size:18px">320</span><span class="tile__label">kcal burned</span></div>
+        <div class="tile"><span class="tile__value" style="font-size:18px">54</span><span class="tile__label">Active min</span></div>
+      </div>
+      <p class="act-note">Steps from phone sensor · <button data-toast="Steps refreshed">Refresh</button> · <button data-toast="Permissions are managed in your phone settings">Permissions</button></p>
+      <button class="btn btn--primary" data-go="log-workout">Log workout</button>
+      <div class="act-links">
+        <button class="link link--center" data-go="workout-history">View workout history</button>
+        <button class="link link--center" data-go="fasting">Fasting timer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trends -->
+  <section class="screen" data-screen="trends" data-title="Trends" data-group="Main tabs" tabindex="-1">
+    <div class="screen__body screen__body--tab">
+      <h1 class="page-title">Trends</h1>
+      <div class="card">
+        <h2 class="h3" style="font-size:16px">Calories, last 7 days</h2>
+        <div class="chart" role="img" aria-label="Calories eaten each day: Sunday 1800, Monday 2200, Tuesday 1400, Wednesday 2400, Thursday 2000, Friday 1700, Saturday 1240. Target 2000.">
+          <div class="chart__line"></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:1800"></div></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:2200"></div></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:1400"></div></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:2400"></div></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:2000"></div></div>
+          <div class="chart__col"><div class="chart__bar" style="--v:1700"></div></div>
+          <div class="chart__col"><div class="chart__bar is-today" style="--v:1240"></div></div>
+        </div>
+        <div class="chart__days"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <p class="muted" style="font-size:11.5px;margin-top:10px">Dashed line is your 2,000 kcal target</p>
+      </div>
+      <div class="card">
+        <h2 class="h3" style="font-size:16px;margin-bottom:6px">Today vs goals</h2>
+        <div class="macro"><div class="macro__head"><span>Protein</span><span>48 / 90 g</span></div><div class="bar"><span class="bar__fill bar__fill--protein" style="--pct:53%"></span></div></div>
+        <div class="macro"><div class="macro__head"><span>Carbs</span><span>150 / 250 g</span></div><div class="bar"><span class="bar__fill bar__fill--carbs" style="--pct:60%"></span></div></div>
+        <div class="macro"><div class="macro__head"><span>Fat</span><span>30 / 65 g</span></div><div class="bar"><span class="bar__fill bar__fill--fat" style="--pct:46%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section class="screen" data-screen="profile" data-title="Profile" data-group="Main tabs" tabindex="-1">
+    <div class="screen__body screen__body--tab">
+      <div class="page-head" style="margin-bottom:0">
+        <h1 class="page-title" style="margin:0">Profile</h1>
+        <button class="link" data-go="settings">Settings</button>
+      </div>
+      <div class="avatar avatar--xl js-initial" aria-hidden="true">J</div>
+      <p class="profile-name js-name">Jane</p>
+      <div class="row row--3">
+        <div class="tile"><span class="tile__value" style="font-size:18px">72 kg</span><span class="tile__label">Weight</span></div>
+        <div class="tile"><span class="tile__value" style="font-size:18px">24.1</span><span class="tile__label">BMI</span></div>
+        <div class="tile"><span class="tile__value" style="font-size:18px">65 kg</span><span class="tile__label">Target</span></div>
+      </div>
+      <div class="bar" style="margin-top:14px"><span class="bar__fill" style="--pct:40%"></span></div>
+      <p class="goal-note">40% of the way to your goal</p>
+      <div class="list-row"><span class="list-row__title">Base burn</span><span class="list-row__value" style="font-weight:500">1,520 kcal</span></div>
+      <div class="list-row"><span class="list-row__title">Daily energy (TDEE)</span><span class="list-row__value" style="font-weight:500">2,200 kcal</span></div>
+      <div class="list-row"><span class="list-row__title">Calorie target</span><span class="list-row__value" style="font-weight:500">2,000 kcal</span></div>
+      <button class="btn btn--outline" data-go="edit-profile" style="margin-top:16px">Edit profile</button>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       FOOD
+       ==================================================================== -->
+
+  <!-- Search / add food -->
+  <section class="screen" data-screen="search" data-title="Add food (search)" data-group="Food" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Add food</span></div>
+      <label class="label" for="foodQuery" style="margin-top:6px">Search</label>
+      <input class="field" id="foodQuery" type="search" placeholder="Search foods and recipes" autocomplete="off">
+      <div class="chips" data-single id="foodChips" role="group" aria-label="Category">
+        <button class="chip" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" data-cat="soups" aria-pressed="false">Soups</button>
+        <button class="chip" data-cat="swallows" aria-pressed="false">Swallows</button>
+        <button class="chip" data-cat="rice" aria-pressed="false">Rice</button>
+        <button class="chip" data-cat="snacks" aria-pressed="false">Snacks</button>
+      </div>
+      <div class="list-row" style="margin:2px 0 14px;padding:4px 0;background:none;box-shadow:none">
+        <span class="list-row__title">Published sources only</span>
+        <button class="switch" role="switch" aria-checked="true" aria-label="Published sources only"></button>
+      </div>
+      <div id="foodList">
+        <button class="list-row" data-food="Jollof rice" data-cat="rice"><div class="list-row__main"><span class="list-row__title">Jollof rice</span><span class="list-row__sub">1 plate · Rice dishes</span></div><span class="list-row__value">540 kcal</span></button>
+        <button class="list-row" data-food="Eba with egusi soup" data-cat="swallows"><div class="list-row__main"><span class="list-row__title">Eba with egusi soup</span><span class="list-row__sub">1 wrap + 1 ladle · Swallows</span></div><span class="list-row__value">620 kcal</span></button>
+        <button class="list-row" data-food="Fried plantain (dodo)" data-cat="snacks"><div class="list-row__main"><span class="list-row__title">Fried plantain (dodo)</span><span class="list-row__sub">5 slices · Snacks</span></div><span class="list-row__value">180 kcal</span></button>
+      </div>
+      <p class="muted" id="foodEmpty" hidden style="margin-top:8px">Nothing matches yet. <button class="link" data-go="custom-food">Add a custom food</button></p>
+    </div>
+  </section>
+
+  <!-- Add custom food -->
+  <section class="screen" data-screen="custom-food" data-title="Add custom food" data-group="Food" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Add custom food</span></div>
+      <div class="chips" data-single role="group" aria-label="Type" style="margin-top:2px">
+        <button class="chip" aria-pressed="true">Food</button>
+        <button class="chip" aria-pressed="false">Drink</button>
+      </div>
+      <label class="label" for="cf-name" style="margin-top:4px">Food name</label>
+      <input class="field" id="cf-name" type="text" placeholder="Akara">
+      <div class="row row--2">
+        <div><label class="label" for="cf-serving">Serving size</label><input class="field" id="cf-serving" type="text" placeholder="1 wrap"></div>
+        <div><label class="label" for="cf-cat">Category</label>
+          <select class="field" id="cf-cat"><option>Snacks</option><option>Soups</option><option>Swallows</option><option>Rice</option><option>Drinks</option></select></div>
+      </div>
+      <span class="label">Macros (grams)</span>
+      <div class="row row--3" style="margin-top:-2px">
+        <div><label class="label" for="cf-p" style="margin-top:0">Protein</label><input class="field" id="cf-p" type="number" inputmode="decimal" placeholder="0"></div>
+        <div><label class="label" for="cf-c" style="margin-top:0">Carbs</label><input class="field" id="cf-c" type="number" inputmode="decimal" placeholder="0"></div>
+        <div><label class="label" for="cf-f" style="margin-top:0">Fat</label><input class="field" id="cf-f" type="number" inputmode="decimal" placeholder="0"></div>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:22px 16px">
+        <span style="font-size:14px">Add to my diary now</span>
+        <button class="switch" role="switch" aria-checked="true" aria-label="Add to my diary now"></button>
+      </div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-toast="Food saved" data-back-after>Save food</button></div>
+  </section>
+
+  <!-- Recipes -->
+  <section class="screen" data-screen="recipes" data-title="Recipes" data-group="Food" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Recipes</span></div>
+      <label class="label" for="recipeQuery" style="margin-top:4px">Search</label>
+      <input class="field" id="recipeQuery" type="search" placeholder="Search recipes" autocomplete="off">
+      <div class="chips" data-single id="recipeChips" role="group" aria-label="Recipe filter">
+        <button class="chip" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" data-cat="soups" aria-pressed="false">Soups</button>
+        <button class="chip" data-cat="rice" aria-pressed="false">Rice</button>
+        <button class="chip" data-cat="fav" aria-pressed="false">Favourites</button>
+      </div>
+      <div class="recipe-grid" id="recipeGrid">
+        <button class="recipe-card" data-recipe="efo" data-cat="soups" data-name="efo riro with fish" data-fav="false">
+          <span class="recipe-card__img" style="display:block"></span>
+          <span class="recipe-card__body"><span class="recipe-card__title">Efo riro with fish</span><span class="recipe-card__meta">380 kcal · 32 g protein</span></span>
+        </button>
+        <button class="recipe-card" data-recipe="moi" data-cat="" data-name="moi moi" data-fav="false">
+          <span class="recipe-card__img" style="display:block"></span>
+          <span class="recipe-card__body"><span class="recipe-card__title">Moi moi</span><span class="recipe-card__meta">210 kcal · 12 g protein</span></span>
+        </button>
+      </div>
+      <p class="muted" id="recipeEmpty" hidden style="margin-top:8px">No recipes here yet. Tap Create recipe to add one.</p>
+    </div>
+    <div class="screen__foot"><button class="btn btn--accent btn--fab" data-toast="Recipe builder isn't in this prototype">+ Create recipe</button></div>
+  </section>
+
+  <!-- Recipe detail -->
+  <section class="screen" data-screen="recipe" data-title="Recipe: Efo riro with fish" data-group="Food" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar">
+        <button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+        <span class="topbar__title">Efo riro with fish</span>
+        <button class="icon-btn fav topbar__end" id="favBtn" aria-pressed="false" aria-label="Favourite" style="margin-right:-6px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+      </div>
+      <div class="recipe-hero" role="img" aria-label="Recipe photo placeholder"></div>
+      <div class="row row--3">
+        <div class="tile"><span class="tile__value">380</span><span class="tile__label">kcal</span></div>
+        <div class="tile"><span class="tile__value">32 g</span><span class="tile__label">protein</span></div>
+        <div class="tile"><span class="tile__value" style="font-size:18px">45 min</span><span class="tile__label">time</span></div>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:22px 16px">
+        <span style="font-size:14px">Servings</span>
+        <div class="stepper">
+          <button class="stepper__btn" id="servMinus" aria-label="Fewer servings"><svg class="icon" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
+          <span class="stepper__value" id="servVal" aria-live="polite">4</span>
+          <button class="stepper__btn stepper__btn--solid" id="servPlus" aria-label="More servings"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <h2 class="section-title" style="font-size:16px">Ingredients</h2>
+      <div class="list-row"><span class="list-row__title">Spinach</span><span class="list-row__value" style="font-weight:400" data-amt="2" data-unit="bunches">2 bunches</span></div>
+      <div class="list-row"><span class="list-row__title">Smoked fish</span><span class="list-row__value" style="font-weight:400" data-amt="300" data-unit="g">300 g</span></div>
+      <div class="list-row"><span class="list-row__title">Palm oil</span><span class="list-row__value" style="font-weight:400" data-amt="3" data-unit="tbsp">3 tbsp</span></div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-toast="Saved as a meal" data-tab-reset="foodlog">Save as meal</button></div>
+  </section>
+
+  <!-- Scan: camera permission -->
+  <section class="screen perm" data-screen="scan-permission" data-title="Scan 1: Camera permission" data-group="Scan" tabindex="-1">
+    <div class="screen__body">
+      <div class="perm__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg></div>
+      <h1>We need your camera to scan food</h1>
+      <button class="btn btn--primary" data-go="scan-camera">Allow camera</button>
+      <button class="link link--center" data-toast="Open your phone settings to allow camera access" style="margin-top:10px">Open settings</button>
+      <button class="link link--center" data-back style="margin-top:4px;color:var(--text-muted);font-weight:500">Not now</button>
+    </div>
+  </section>
+
+  <!-- Scan: camera -->
+  <section class="screen camera" data-screen="scan-camera" data-title="Scan 2: Camera" data-group="Scan" tabindex="-1">
+    <div class="screen__body" style="flex:1">
+      <button class="icon-btn camera__close" data-back aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      <div class="camera__viewport">
+        <div class="camera__frame" aria-hidden="true"></div>
+        <p class="camera__hint">Place your food inside the frame</p>
+        <button class="camera__alt" data-toast="Barcode scanning isn't in this prototype">Scan a barcode instead</button>
+      </div>
+    </div>
+    <div class="camera__bar">
+      <button class="icon-btn" data-go="scan-preview" aria-label="Choose from gallery"><svg class="icon" viewBox="0 0 24 24"><use href="#i-image"/></svg></button>
+      <button class="shutter" data-go="scan-preview" aria-label="Take photo"></button>
+      <button class="icon-btn" id="flashBtn" aria-pressed="false" aria-label="Flash"><svg class="icon" viewBox="0 0 24 24"><use href="#i-zap"/></svg></button>
+    </div>
+  </section>
+
+  <!-- Scan: preview -->
+  <section class="screen camera" data-screen="scan-preview" data-title="Scan 3: Photo preview" data-group="Scan" tabindex="-1">
+    <div class="screen__body">
+      <button class="icon-btn camera__close" data-back aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      <div class="snap"><svg class="bowl" viewBox="0 0 160 144" role="img" aria-label="Photo of your meal"><use href="#art-bowl"/></svg></div>
+    </div>
+    <div class="screen__foot">
+      <button class="btn btn--accent" data-go="scan-review">Analyse</button>
+      <button class="btn btn--camera-outline" data-back>Retake</button>
+    </div>
+  </section>
+
+  <!-- Scan: review meal -->
+  <section class="screen" data-screen="scan-review" data-title="Scan 4: Review meal" data-group="Scan" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Review meal</span></div>
+      <div class="review-head">
+        <div class="review-head__photo" role="img" aria-label="Meal photo"></div>
+        <div><h2>Jollof rice with chicken</h2><p class="muted" style="font-size:12px;margin-top:2px">AI estimate. Edit anything.</p></div>
+      </div>
+      <div class="row row--2">
+        <div><label class="label" for="rv-cal">Calories</label><input class="field" id="rv-cal" type="number" inputmode="numeric" value="610"></div>
+        <div><label class="label" for="rv-portion">Portion</label><input class="field" id="rv-portion" type="text" value="1 plate"></div>
+      </div>
+      <div class="row row--3">
+        <div><label class="label" for="rv-p">Protein (g)</label><input class="field" id="rv-p" type="number" inputmode="decimal" value="28"></div>
+        <div><label class="label" for="rv-c">Carbs (g)</label><input class="field" id="rv-c" type="number" inputmode="decimal" value="82"></div>
+        <div><label class="label" for="rv-f">Fat (g)</label><input class="field" id="rv-f" type="number" inputmode="decimal" value="18"></div>
+      </div>
+      <p class="notice">Looks like jollof rice, chicken and fried plantain. Portion size is a guess.</p>
+      <div class="chips chips--tight" data-single role="group" aria-label="Meal">
+        <button class="chip" aria-pressed="false">Breakfast</button>
+        <button class="chip" aria-pressed="true">Lunch</button>
+        <button class="chip" aria-pressed="false">Dinner</button>
+        <button class="chip" aria-pressed="false">Snack</button>
+      </div>
+    </div>
+    <div class="screen__foot">
+      <button class="btn btn--primary" data-toast="Meal saved" data-tab-reset="foodlog">Confirm and save</button>
+      <button class="btn btn--outline" data-go="custom-food">Enter manually instead</button>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       ACTIVITY EXTRAS
+       ==================================================================== -->
+
+  <!-- Water -->
+  <section class="screen" data-screen="water" data-title="Water" data-group="Activity" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Water</span></div>
+      <div class="glass" id="waterGlass" role="img" aria-label="Water glass, 60% full" style="--pct:60%"><div class="glass__fill"></div></div>
+      <p class="water-total" id="waterTotal" aria-live="polite">1.2 of 2 L</p>
+      <button class="link link--center" id="waterGoalBtn" style="font-size:16px">Edit goal</button>
+      <div class="water-add">
+        <button class="chip" data-water="250">+250 ml</button>
+        <button class="chip" data-water="500">+500 ml</button>
+        <button class="chip" id="waterCustomBtn">Custom</button>
+      </div>
+    </div>
+    <div class="screen__foot">
+      <button class="btn btn--outline" id="waterUndo">Undo last</button>
+      <button class="btn btn--outline" id="waterReset">Reset water</button>
+    </div>
+
+    <div class="sheet-scrim" data-sheet="close"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="waterSheetTitle">
+      <div class="sheet__handle"></div>
+      <h2 class="h2" id="waterSheetTitle" style="font-size:19px;padding:0 8px 4px">Custom amount</h2>
+      <label class="label" id="waterSheetLabel" for="waterInput" style="margin:10px 8px 6px">Amount (ml)</label>
+      <input class="field" id="waterInput" type="number" inputmode="decimal" min="0" step="any" style="margin:0 8px;width:calc(100% - 16px)">
+      <button class="btn btn--primary" id="waterSheetSave" style="margin-top:16px">Add water</button>
+    </div>
+  </section>
+
+  <!-- Log workout -->
+  <section class="screen" data-screen="log-workout" data-title="Log workout" data-group="Activity" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Log workout</span></div>
+      <div class="chips" data-single id="workoutChips" role="group" aria-label="Workout type" style="margin-top:2px">
+        <button class="chip" data-met="3.9" aria-pressed="true">Walking</button>
+        <button class="chip" data-met="9.8" aria-pressed="false">Running</button>
+        <button class="chip" data-met="5" aria-pressed="false">Gym</button>
+        <button class="chip" data-met="7" aria-pressed="false">Football</button>
+        <button class="chip" data-met="5.5" aria-pressed="false">Dance</button>
+      </div>
+      <div class="card duration">
+        <span style="font-size:14px">Duration (min)</span>
+        <div class="stepper">
+          <button class="stepper__btn" id="durMinus" aria-label="Shorter"><svg class="icon" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
+          <span class="stepper__value" id="durVal" aria-live="polite">30</span>
+          <button class="stepper__btn stepper__btn--solid" id="durPlus" aria-label="Longer"><svg class="icon" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <label class="label" for="wk-name" style="margin-top:16px">Session name (optional)</label>
+      <input class="field" id="wk-name" type="text" value="Morning walk">
+      <div class="energy"><strong style="font-weight:400;font-size:14px">Estimated energy</strong><strong><span id="energyVal">140</span> kcal</strong></div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" data-toast="Workout saved" data-back-after>Save workout</button></div>
+  </section>
+
+  <!-- Workout history -->
+  <section class="screen" data-screen="workout-history" data-title="Workout history" data-group="Activity" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Workout history</span></div>
+      <div class="chips chips--scroll" data-single role="group" aria-label="Day" style="margin-top:2px">
+        <button class="chip" aria-pressed="false">Thu 19</button>
+        <button class="chip" aria-pressed="false">Fri 20</button>
+        <button class="chip" aria-pressed="true">Sat 21 (today)</button>
+      </div>
+      <div class="row row--3">
+        <div class="tile"><span class="tile__value">2</span><span class="tile__label">Sessions</span></div>
+        <div class="tile"><span class="tile__value">54</span><span class="tile__label">Minutes</span></div>
+        <div class="tile"><span class="tile__value">260</span><span class="tile__label">kcal</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="list-row"><div class="list-row__main"><span class="list-row__title" style="font-weight:600">Morning walk</span><span class="list-row__sub">30 min</span></div><span class="list-row__value" style="font-weight:500">140 kcal</span></div>
+        <div class="list-row"><div class="list-row__main"><span class="list-row__title" style="font-weight:600">Football</span><span class="list-row__sub">24 min</span></div><span class="list-row__value" style="font-weight:500">120 kcal</span></div>
+      </div>
+      <button class="link link--center" data-tab-reset="activity" style="margin-top:8px">Back to today</button>
+    </div>
+  </section>
+
+  <!-- Fasting timer -->
+  <section class="screen" data-screen="fasting" data-title="Fasting timer" data-group="Activity" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Fasting</span></div>
+      <div class="chips" data-single id="fastChips" role="group" aria-label="Fasting plan" style="margin-top:2px">
+        <button class="chip" data-hours="14" aria-pressed="false">14:10</button>
+        <button class="chip" data-hours="16" aria-pressed="true">16:8</button>
+        <button class="chip" data-hours="18" aria-pressed="false">18:6</button>
+        <button class="chip" data-hours="20" aria-pressed="false">20:4</button>
+      </div>
+      <div class="ring fast-ring" id="fastRing" style="--pct:57.5">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring__track" cx="50" cy="50" r="44" stroke-width="6"/>
+          <circle class="ring__fill" cx="50" cy="50" r="44" stroke-width="6" pathLength="100"/>
+        </svg>
+        <div class="ring__center"><span class="ring__big" id="fastTime">09:12</span><span class="ring__sub" id="fastSub">elapsed · 06:48 left</span></div>
+      </div>
+      <div class="card stage-card"><span class="small">Stage</span><strong>Sugar levels settling</strong></div>
+      <button class="link link--center" data-toast="Timer guide isn't in this prototype" style="margin-top:8px">Timer guide</button>
+    </div>
+    <div class="screen__foot"><button class="btn btn--accent" id="fastBtn">End fast</button></div>
+  </section>
+
+  <!-- ====================================================================
+       PROFILE EXTRAS
+       ==================================================================== -->
+
+  <!-- Edit profile -->
+  <section class="screen" data-screen="edit-profile" data-title="Edit profile" data-group="Profile" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Edit profile</span></div>
+      <label class="label" for="ep-name" style="margin-top:2px">Name</label>
+      <input class="field" id="ep-name" type="text" value="Jane" autocomplete="name">
+      <div class="row row--2">
+        <div><label class="label" for="ep-age">Age</label><input class="field" id="ep-age" type="number" inputmode="numeric" value="22"></div>
+        <div><label class="label" for="ep-sex">Sex</label><select class="field" id="ep-sex"><option selected>Female</option><option>Male</option></select></div>
+        <div><label class="label" for="ep-h">Height (cm)</label><input class="field" id="ep-h" type="number" inputmode="numeric" value="165"></div>
+        <div><label class="label" for="ep-w">Weight (kg)</label><input class="field" id="ep-w" type="number" inputmode="decimal" value="72"></div>
+      </div>
+      <label class="label" for="ep-t">Target weight (kg)</label>
+      <input class="field" id="ep-t" type="number" inputmode="decimal" value="65">
+      <span class="label">Activity level</span>
+      <div class="chips" data-single role="group" aria-label="Activity level" style="margin-top:0">
+        <button class="chip" aria-pressed="false">Light</button>
+        <button class="chip" aria-pressed="true">Moderate</button>
+        <button class="chip" aria-pressed="false">Active</button>
+      </div>
+    </div>
+    <div class="screen__foot"><button class="btn btn--primary" id="saveProfile">Save</button></div>
+  </section>
+
+  <!-- Settings -->
+  <section class="screen" data-screen="settings" data-title="Settings" data-group="Profile" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">Settings</span></div>
+
+      <p class="set-label">Appearance</p>
+      <div class="set-group">
+        <div class="set-row"><span>Dark mode</span><button class="switch" id="themeSwitch" role="switch" aria-checked="false" aria-label="Dark mode"></button></div>
+        <div class="set-row"><span>Accent colour</span>
+          <div class="swatches" id="swatches" role="group" aria-label="Accent colour">
+            <button class="swatch swatch--green" data-accent="" aria-pressed="true" aria-label="Green"></button>
+            <button class="swatch swatch--orange" data-accent="orange" aria-pressed="false" aria-label="Orange"></button>
+            <button class="swatch swatch--lime" data-accent="lime" aria-pressed="false" aria-label="Light green"></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="set-label">Units</p>
+      <div class="set-group">
+        <div class="set-row"><span>Weight in lbs</span><button class="switch" role="switch" aria-checked="false" aria-label="Weight in pounds"></button></div>
+        <div class="set-row"><span>Height in inches</span><button class="switch" role="switch" aria-checked="false" aria-label="Height in inches"></button></div>
+      </div>
+
+      <p class="set-label">Eating style</p>
+      <div class="set-group">
+        <button class="set-row" data-go="setup-4"><span>West African Heritage</span><svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div>
+
+      <p class="set-label">Reminders</p>
+      <div class="set-group">
+        <div class="set-row is-soon"><span>Meal reminders (coming soon)</span><button class="switch" role="switch" aria-checked="false" aria-label="Meal reminders, coming soon" disabled></button></div>
+        <div class="set-row is-soon"><span>Water reminders (coming soon)</span><button class="switch" role="switch" aria-checked="false" aria-label="Water reminders, coming soon" disabled></button></div>
+      </div>
+
+      <p class="set-label">Storage</p>
+      <div class="set-group">
+        <button class="set-row set-row--danger" data-toast="Demo only: nothing was cleared">Clear today's meal logs</button>
+      </div>
+
+      <p class="set-label">Admin</p>
+      <div class="set-group">
+        <button class="set-row" data-toast="The admin area isn't part of this prototype">Admin area (PIN)</button>
+      </div>
+      <button class="set-row set-row--plain" data-go="ui-states" style="margin-top:2px;min-height:44px">UI states (design review)</button>
+    </div>
+  </section>
+
+  <!-- Design review: jump to any screen -->
+  <section class="screen" data-screen="ui-states" data-title="UI states" data-group="Profile" tabindex="-1">
+    <div class="screen__body">
+      <div class="topbar"><button class="icon-btn" data-back aria-label="Back"><svg class="icon" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><span class="topbar__title">UI states</span></div>
+      <p class="lead" style="margin-top:0">Jump to any screen in the app.</p>
+      <div class="index-list" id="indexList"></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       Shared: tab bar + toast
+       ==================================================================== -->
+  <nav class="tabbar" aria-label="Main">
+    <button class="tab" data-tab="dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</button>
+    <button class="tab" data-tab="foodlog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>Food Log</button>
+    <button class="tab" data-tab="activity"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-activity"/></svg>Activity</button>
+    <button class="tab" data-tab="trends"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg>Trends</button>
+    <button class="tab" data-tab="profile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg>Profile</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var root = document.documentElement;
+  var screens = {};
+  [].forEach.call(document.querySelectorAll(".screen"), function (s) { screens[s.dataset.screen] = s; });
+  var TABS = ["dashboard", "foodlog", "activity", "trends", "profile"];
+  var stack = [];
+  var current = null;
+  var splashTimer = null;
+
+  /* ---------- Navigation ---------- */
+
+  function show(id, opts) {
+    opts = opts || {};
+    if (!screens[id]) return;
+    if (current && current !== id && opts.push !== false && !opts.reset) stack.push(current);
+    if (opts.reset) stack = [];
+    if (current && screens[current]) screens[current].classList.remove("is-active", "sheet-open");
+    current = id;
+    var el = screens[id];
+    el.classList.add("is-active");
+    var body = el.querySelector(".screen__body");
+    if (body) body.scrollTop = 0;
+    var isTab = TABS.indexOf(id) !== -1;
+    app.dataset.tabs = isTab ? "on" : "off";
+    [].forEach.call(document.querySelectorAll(".tab"), function (t) {
+      if (t.dataset.tab === id) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+    });
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    el.focus({ preventScroll: true });
+    clearTimeout(splashTimer);
+    if (id === "splash") runSplash();
+    if (id === "fasting") renderFast();
+  }
+
+  function back() {
+    var prev = stack.pop();
+    show(prev || "dashboard", { push: false });
+  }
+
+  function runSplash() {
+    var fill = document.getElementById("loaderFill");
+    fill.style.width = "0";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = "100%"; }); });
+    splashTimer = setTimeout(function () { if (current === "splash") show("onboard-1"); }, 2400);
+  }
+
+  /* ---------- Toast ---------- */
+
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
+  }
+
+  /* ---------- Theme + accent ---------- */
+
+  var themeSwitch = document.getElementById("themeSwitch");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(t, save) {
+    root.setAttribute("data-theme", t);
+    themeSwitch.setAttribute("aria-checked", String(t === "dark"));
+    themeMeta.setAttribute("content", t === "dark" ? "#101814" : "#fff6e5");
+    if (save) { try { localStorage.setItem("nn-theme", t); } catch (e) {} }
+  }
+  function applyAccent(a, save) {
+    if (a) root.setAttribute("data-accent", a); else root.removeAttribute("data-accent");
+    [].forEach.call(document.querySelectorAll(".swatch"), function (s) {
+      s.setAttribute("aria-pressed", String(s.dataset.accent === (a || "")));
+    });
+    if (save) { try { localStorage.setItem("nn-accent", a || ""); } catch (e) {} }
+  }
+  applyTheme(root.getAttribute("data-theme") || "light", false);
+  applyAccent(root.getAttribute("data-accent") || "", false);
+
+  themeSwitch.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+  document.getElementById("swatches").addEventListener("click", function (e) {
+    var b = e.target.closest(".swatch");
+    if (b) applyAccent(b.dataset.accent, true);
+  });
+
+  /* ---------- Global click handling ---------- */
+
+  // Capture phase, so the pressed state is updated before any filter reads it
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-single] > [aria-pressed]");
+    if (t) [].forEach.call(t.parentNode.children, function (c) { c.setAttribute("aria-pressed", String(c === t)); });
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var t;
+
+    // generic switches (the dark-mode switch has its own handler)
+    if ((t = e.target.closest('.switch[role="switch"]')) && t.id !== "themeSwitch" && !t.disabled) {
+      t.setAttribute("aria-checked", String(t.getAttribute("aria-checked") !== "true"));
+    }
+
+    // bottom sheet
+    if ((t = e.target.closest("[data-sheet]"))) {
+      screens[current].classList.toggle("sheet-open", t.dataset.sheet === "open");
+    }
+
+    // tab bar and tab jumps
+    if ((t = e.target.closest("[data-tab]"))) { show(t.dataset.tab, { reset: true }); return; }
+
+    // toast (can be combined with a navigation attribute)
+    if ((t = e.target.closest("[data-toast]"))) toast(t.dataset.toast);
+
+    if ((t = e.target.closest("[data-tab-reset]"))) { show(t.dataset.tabReset, { reset: true }); return; }
+    if ((t = e.target.closest("[data-back-after]"))) { back(); return; }
+    if ((t = e.target.closest("[data-back]"))) { back(); return; }
+    if ((t = e.target.closest("[data-go]"))) { show(t.dataset.go); return; }
+  });
+
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.slice(1);
+    if (screens[id] && id !== current) show(id, { reset: true });
+  });
+
+  /* ---------- Food search ---------- */
+
+  var foodQuery = document.getElementById("foodQuery");
+  var foodChips = document.getElementById("foodChips");
+  var foodList = document.getElementById("foodList");
+  var foodEmpty = document.getElementById("foodEmpty");
+
+  function filterFood() {
+    var q = foodQuery.value.trim().toLowerCase();
+    var cat = foodChips.querySelector('[aria-pressed="true"]').dataset.cat;
+    var shown = 0;
+    [].forEach.call(foodList.children, function (row) {
+      var ok = (cat === "all" || row.dataset.cat === cat) && row.dataset.food.toLowerCase().indexOf(q) !== -1;
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    foodEmpty.hidden = shown !== 0;
+  }
+  foodQuery.addEventListener("input", filterFood);
+  foodChips.addEventListener("click", filterFood);
+  foodList.addEventListener("click", function (e) {
+    var row = e.target.closest("[data-food]");
+    if (!row) return;
+    toast("Added " + row.dataset.food);
+    back();
+  });
+
+  /* ---------- Recipes ---------- */
+
+  var recipeQuery = document.getElementById("recipeQuery");
+  var recipeChips = document.getElementById("recipeChips");
+  var recipeGrid = document.getElementById("recipeGrid");
+  var recipeEmpty = document.getElementById("recipeEmpty");
+  var favBtn = document.getElementById("favBtn");
+  var efoCard = recipeGrid.querySelector('[data-recipe="efo"]');
+
+  function filterRecipes() {
+    var q = recipeQuery.value.trim().toLowerCase();
+    var cat = recipeChips.querySelector('[aria-pressed="true"]').dataset.cat;
+    var shown = 0;
+    [].forEach.call(recipeGrid.children, function (card) {
+      var matchCat = cat === "all" || (cat === "fav" ? card.dataset.fav === "true" : card.dataset.cat === cat);
+      var ok = matchCat && card.dataset.name.indexOf(q) !== -1;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    recipeEmpty.hidden = shown !== 0;
+  }
+  recipeQuery.addEventListener("input", filterRecipes);
+  recipeChips.addEventListener("click", filterRecipes);
+  recipeGrid.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-recipe]");
+    if (!card) return;
+    if (card.dataset.recipe === "efo") show("recipe");
+    else toast("Only Efo riro with fish has a detail page in this design");
+  });
+  favBtn.addEventListener("click", function () {
+    var on = favBtn.getAttribute("aria-pressed") !== "true";
+    favBtn.setAttribute("aria-pressed", String(on));
+    efoCard.dataset.fav = String(on);
+    filterRecipes();
+  });
+
+  // servings scale the ingredient amounts (design shows 4 servings)
+  var servings = 4;
+  var servVal = document.getElementById("servVal");
+  function renderServings() {
+    servVal.textContent = servings;
+    [].forEach.call(document.querySelectorAll("[data-amt]"), function (el) {
+      var n = Number((Number(el.dataset.amt) * servings / 4).toFixed(2));
+      var unit = el.dataset.unit;
+      if (unit === "bunches" && n === 1) unit = "bunch";
+      el.textContent = n + " " + unit;
+    });
+  }
+  document.getElementById("servMinus").addEventListener("click", function () { if (servings > 1) { servings--; renderServings(); } });
+  document.getElementById("servPlus").addEventListener("click", function () { if (servings < 20) { servings++; renderServings(); } });
+
+  /* ---------- Camera flash ---------- */
+
+  var flashBtn = document.getElementById("flashBtn");
+  flashBtn.addEventListener("click", function () {
+    var on = flashBtn.getAttribute("aria-pressed") !== "true";
+    flashBtn.setAttribute("aria-pressed", String(on));
+    toast(on ? "Flash on" : "Flash off");
+  });
+
+  /* ---------- Water ---------- */
+
+  var water = { ml: 1200, goal: 2000, hist: [] };
+  var waterGlass = document.getElementById("waterGlass");
+  var waterInput = document.getElementById("waterInput");
+  var waterMode = "custom";
+  function fmtL(ml) { return String(Number((ml / 1000).toFixed(2))); }
+  function renderWater() {
+    var pct = Math.min(100, water.ml / water.goal * 100);
+    waterGlass.style.setProperty("--pct", pct + "%");
+    waterGlass.setAttribute("aria-label", "Water glass, " + Math.round(pct) + "% full");
+    document.getElementById("waterTotal").textContent = fmtL(water.ml) + " of " + fmtL(water.goal) + " L";
+    document.getElementById("dashWaterText").textContent = fmtL(water.ml) + " / " + fmtL(water.goal) + " L";
+    document.getElementById("dashWaterBar").style.setProperty("--pct", pct + "%");
+    document.getElementById("waterUndo").disabled = water.hist.length === 0;
+    document.getElementById("waterReset").disabled = water.ml === 0 && water.hist.length === 0;
+  }
+  function addWater(n) { water.ml += n; water.hist.push(n); renderWater(); }
+  function openWaterSheet(mode) {
+    waterMode = mode;
+    var goal = mode === "goal";
+    document.getElementById("waterSheetTitle").textContent = goal ? "Edit goal" : "Custom amount";
+    document.getElementById("waterSheetLabel").textContent = goal ? "Daily goal (L)" : "Amount (ml)";
+    document.getElementById("waterSheetSave").textContent = goal ? "Save goal" : "Add water";
+    waterInput.value = goal ? fmtL(water.goal) : "";
+    waterInput.placeholder = goal ? "2" : "300";
+    screens.water.classList.add("sheet-open");
+    setTimeout(function () { waterInput.focus(); }, 260);
+  }
+  document.querySelector(".water-add").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-water]");
+    if (b) addWater(Number(b.dataset.water));
+  });
+  document.getElementById("waterCustomBtn").addEventListener("click", function () { openWaterSheet("custom"); });
+  document.getElementById("waterGoalBtn").addEventListener("click", function () { openWaterSheet("goal"); });
+  document.getElementById("waterSheetSave").addEventListener("click", function () {
+    var v = parseFloat(waterInput.value);
+    if (waterMode === "goal") {
+      if (!(v >= 0.5 && v <= 10)) { toast("Enter a goal between 0.5 and 10 L"); return; }
+      water.goal = Math.round(v * 1000);
+    } else {
+      if (!(v > 0 && v <= 5000)) { toast("Enter an amount between 1 and 5,000 ml"); return; }
+      addWater(Math.round(v));
+    }
+    screens.water.classList.remove("sheet-open");
+    renderWater();
+  });
+  waterInput.addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("waterSheetSave").click(); });
+  document.getElementById("waterUndo").addEventListener("click", function () {
+    var n = water.hist.pop();
+    if (n) { water.ml = Math.max(0, water.ml - n); toast("Removed " + n + " ml"); renderWater(); }
+  });
+  document.getElementById("waterReset").addEventListener("click", function () {
+    water.ml = 0; water.hist = []; toast("Water reset"); renderWater();
+  });
+  renderWater();
+
+  /* ---------- Log workout ---------- */
+
+  var WEIGHT_KG = 72;
+  var duration = 30;
+  var durVal = document.getElementById("durVal");
+  var energyVal = document.getElementById("energyVal");
+  var workoutChips = document.getElementById("workoutChips");
+  var workoutName = document.getElementById("wk-name");
+  var autoNames = { Walking: "Morning walk", Running: "Morning run", Gym: "Gym session", Football: "Football", Dance: "Dance session" };
+
+  function renderWorkout() {
+    var chip = workoutChips.querySelector('[aria-pressed="true"]');
+    var met = Number(chip.dataset.met);
+    durVal.textContent = duration;
+    energyVal.textContent = Math.round(met * WEIGHT_KG * duration / 60);
+  }
+  document.getElementById("durMinus").addEventListener("click", function () { if (duration > 5) { duration -= 5; renderWorkout(); } });
+  document.getElementById("durPlus").addEventListener("click", function () { if (duration < 240) { duration += 5; renderWorkout(); } });
+  workoutChips.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    if (Object.keys(autoNames).some(function (k) { return autoNames[k] === workoutName.value; })) {
+      workoutName.value = autoNames[chip.textContent] || workoutName.value;
+    }
+    renderWorkout();
+  });
+
+  /* ---------- Fasting timer ---------- */
+
+  var fastTotalH = 16;
+  var fastStart = Date.now() - (9 * 60 + 12) * 60000; // design shows 09:12 elapsed
+  var fastRunning = true;
+  var fastRing = document.getElementById("fastRing");
+  var fastTime = document.getElementById("fastTime");
+  var fastSub = document.getElementById("fastSub");
+  var fastBtn = document.getElementById("fastBtn");
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function hm(mins) { return pad(Math.floor(mins / 60)) + ":" + pad(mins % 60); }
+
+  function renderFast() {
+    var total = fastTotalH * 60;
+    var elapsed = fastRunning ? Math.min(total, Math.floor((Date.now() - fastStart) / 60000)) : 0;
+    fastTime.textContent = hm(elapsed);
+    fastSub.textContent = "elapsed · " + hm(total - elapsed) + " left";
+    fastRing.style.setProperty("--pct", (elapsed / total * 100).toFixed(1));
+    fastBtn.textContent = fastRunning ? "End fast" : "Start fast";
+  }
+  document.getElementById("fastChips").addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip) return;
+    fastTotalH = Number(chip.dataset.hours);
+    renderFast();
+  });
+  fastBtn.addEventListener("click", function () {
+    fastRunning = !fastRunning;
+    if (fastRunning) fastStart = Date.now();
+    toast(fastRunning ? "Fast started" : "Fast ended");
+    renderFast();
+  });
+  setInterval(function () { if (current === "fasting" && fastRunning) renderFast(); }, 15000);
+
+  /* ---------- Edit profile: name flows to dashboard + profile ---------- */
+
+  document.getElementById("saveProfile").addEventListener("click", function () {
+    var name = document.getElementById("ep-name").value.trim() || "Jane";
+    [].forEach.call(document.querySelectorAll(".js-name"), function (el) { el.textContent = name; });
+    [].forEach.call(document.querySelectorAll(".js-initial"), function (el) { el.textContent = name.charAt(0).toUpperCase(); });
+    toast("Profile saved");
+    back();
+  });
+
+  /* ---------- Design review index ---------- */
+
+  (function buildIndex() {
+    var list = document.getElementById("indexList");
+    var lastGroup = "";
+    Object.keys(screens).forEach(function (id) {
+      var s = screens[id];
+      if (id === "ui-states") return;
+      if (s.dataset.group !== lastGroup) {
+        lastGroup = s.dataset.group;
+        var g = document.createElement("p");
+        g.className = "index-group";
+        g.textContent = lastGroup;
+        list.appendChild(g);
+      }
+      var b = document.createElement("button");
+      b.className = "index-link";
+      b.innerHTML = "<span></span><svg class='icon chev' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-chev'/></svg>";
+      b.firstChild.textContent = s.dataset.title;
+      b.addEventListener("click", function () { show(id); });
+      list.appendChild(b);
+    });
+  })();
+
+  /* ---------- Start ---------- */
+
+  renderWorkout();
+  renderFast();
+  var start = location.hash.slice(1);
+  show(screens[start] ? start : "splash", { reset: true });
+})();
+</script>
 </body>
-<script src="Scripts/index.js"></script>
 </html>
